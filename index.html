@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Number Guessing Game · Numbers &amp; Pairs</title>
+  <meta name="description" content="Find the secret whole number from 1 to 100 in 10 guesses.">
+  <meta name="theme-color" content="#161c1a">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..500&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/shared.js" defer></script>
+  <script src="js/badges.js" defer></script>
+  <script src="js/guess-logic.js" defer></script>
+  <script src="js/guess.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="brand" href="index.html" translate="no">Numbers &amp; Pairs</a>
+      <nav aria-label="Games">
+        <a href="index.html" aria-current="page">Guess</a>
+        <a href="memory.html">Memory</a>
+        <a href="records.html">Records</a>
+      </nav>
+      <div class="bar-end">
+        <p class="clock"><span class="label">Clock</span> <span id="clock">00:00:00</span></p>
+        <button type="button" id="soundToggle" class="btn btn-small">Sound On</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap guess">
+    <section class="ask">
+      <h1>Number Guessing Game</h1>
+      <p class="lead">Find the secret whole number in 10&nbsp;guesses.</p>
+
+      <!-- novalidate: guess-logic.js does all the checking and explains each problem -->
+      <form id="guessForm" novalidate>
+        <label for="guess">Guess a number between 1 and 100:</label>
+        <div class="entry">
+          <input type="number" id="guess" name="guess" min="1" max="100" step="1" inputmode="numeric"
+                 autocomplete="off" placeholder="Enter your guess…" aria-describedby="feedback">
+          <button type="submit" class="btn btn-main">Guess</button>
+        </div>
+      </form>
+      <p id="feedback" class="feedback" aria-live="polite">Take a guess to begin.</p>
+    </section>
+
+    <section class="count" aria-label="Round">
+      <dl class="stats">
+        <div><dt>Guesses Left</dt><dd id="left">10</dd></div>
+        <div><dt>Wins</dt><dd id="wins">0</dd></div>
+        <div><dt>Rounds</dt><dd id="rounds">0</dd></div>
+      </dl>
+      <div id="pips" class="pips" aria-hidden="true"></div>
+      <h2>This Round</h2>
+      <p id="noGuesses" class="note">No guesses yet.</p>
+      <ol id="guessList" class="guess-list"></ol>
+      <p id="lastRound" class="note" hidden></p>
+    </section>
+
+    <section class="range" aria-labelledby="rangeText">
+      <p id="rangeText" class="range-text">Still possible: 1 to 100</p>
+      <div id="line" class="line" aria-hidden="true"><span id="lineWindow" class="line-window"></span></div>
+      <div class="line-ends" aria-hidden="true"><span>1</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+    </section>
+
+    <p class="next"><a class="link" href="memory.html">Go to Part B: Memory Matching Game</a></p>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>
