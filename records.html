@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Scores and Badges · Numbers &amp; Pairs</title>
+  <meta name="description" content="The top 5 memory scores and the 8 badges saved in this browser.">
+  <meta name="theme-color" content="#161c1a">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..500&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/shared.js" defer></script>
+  <script src="js/badges.js" defer></script>
+  <script src="js/leaderboard.js" defer></script>
+  <script src="js/records.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="brand" href="index.html" translate="no">Numbers &amp; Pairs</a>
+      <nav aria-label="Games">
+        <a href="index.html">Guess</a>
+        <a href="memory.html">Memory</a>
+        <a href="records.html" aria-current="page">Records</a>
+      </nav>
+      <div class="bar-end">
+        <p class="clock"><span class="label">Clock</span> <span id="clock">00:00:00</span></p>
+        <button type="button" id="soundToggle" class="btn btn-small">Sound On</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap records">
+    <h1>Scores and Badges</h1>
+    <section class="col-scores">
+      <h2>Top 5 Memory Scores</h2>
+      <table class="leaders" aria-label="Top 5 Scores"><tbody id="leaders"></tbody></table>
+      <p class="note">When 2 scores tie, the one saved first ranks higher. Scores and badges stay in this browser.</p>
+      <button type="button" id="clear" class="btn">Clear Scores and Badges</button>
+    </section>
+    <section class="col-badges">
+      <h2>Badges <span id="badgeCount" class="muted"></span></h2>
+      <ul id="badgeList" class="badges"></ul>
+    </section>
+  </main>
+</body>
+</html>
