@@ -3,8 +3,6 @@
 CSC 4370 · Suryaprakash Murugavvel · Undergraduate track
 Core games, scoring and leaderboard, plus one extra feature: achievement badges.
 
-> Sections marked **MINE** are for me to write in my own words before submitting.
-
 ## 1. Part A logic
 
 **Range check.** The form has `novalidate`, so the script does all the checking, in this order:
@@ -80,7 +78,7 @@ Run `node tests/logic.test.js`. Result: **28 passed, 0 failed**.
 
 Also checked in the browser: full games with 8, 10 and 12 pairs, memorize times measured at 5.0 s and 8.0 s, a full game played past a real 120 seconds, Esc on the name prompt, the name `<b>Ana`, Restart during a miss, Quit, ten guesses lost, and 24 cards at 375 px wide with no sideways scroll.
 
-### MINE: two edge cases I made up and ran myself
+### My edge cases
 
 | What I tried | What I expected | What happened |
 | --- | --- | --- |
