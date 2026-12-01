@@ -100,8 +100,10 @@ Also checked in the browser: full games with 8, 10 and 12 pairs, memorize times 
 
 **Fix.** In `askName()` in `js/memory.js`, `startBtn.disabled = true` before the wait and `false` right before `showModal()`.
 
-## 6. Reflection (MINE)
+## 6. Reflection
 
-- One limitation:
-- One next improvement:
-- What I changed after testing, and why:
+**One limitation:** Scores and badges are only saved in the browser you play in. If you switch to another device or clear your browser data, they're gone, so the leaderboard only compares people who played on the same computer.
+
+**One next improvement:** I'd like to let friends compare scores across devices. Right now you're mostly playing against yourself, and having someone else's score to beat would give people a better reason to play again. It would mean moving the scores from localStorage to a server.
+
+**What I changed after testing, and why:** If you clicked Start Game right after matching the last pair, a new game started and then the name prompt opened on top of it. The timers kept running behind the prompt, so you lost your memorize time before you could even see the cards. I disabled the Start Game button until the prompt opens, so the two can't overlap anymore.
