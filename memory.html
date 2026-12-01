@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Memory Matching Game · Numbers &amp; Pairs</title>
+  <meta name="description" content="Memorize 16, 20 or 24 cards, then find every pair before the clock runs out.">
+  <meta name="theme-color" content="#161c1a">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..500&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/shared.js" defer></script>
+  <script src="js/badges.js" defer></script>
+  <script src="js/leaderboard.js" defer></script>
+  <script src="js/memory-logic.js" defer></script>
+  <script src="js/memory.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="brand" href="index.html" translate="no">Numbers &amp; Pairs</a>
+      <nav aria-label="Games">
+        <a href="index.html">Guess</a>
+        <a href="memory.html" aria-current="page">Memory</a>
+        <a href="records.html">Records</a>
+      </nav>
+      <div class="bar-end">
+        <p class="clock"><span class="label">Clock</span> <span id="clock">00:00:00</span></p>
+        <button type="button" id="soundToggle" class="btn btn-small">Sound On</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap memory">
+    <section class="panel" aria-label="Game controls">
+      <h1>Memory Matching Game</h1>
+
+      <form id="setup" class="setup">
+        <div id="options" class="options">
+          <div>
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty" name="difficulty" autocomplete="off">
+              <option value="easy">Easy (3 seconds)</option>
+              <option value="medium">Medium (5 seconds)</option>
+              <option value="hard">Hard (8 seconds)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pairs">Number of Pairs</label>
+            <select id="pairs" name="pairs" autocomplete="off">
+              <option value="8">8 Pairs</option>
+              <option value="10">10 Pairs</option>
+              <option value="12">12 Pairs</option>
+            </select>
+          </div>
+        </div>
+
+        <dl id="hud" class="stats hud" hidden>
+          <div id="timeBox"><dt id="timeLabel">Time Left</dt><dd id="time">0:00</dd></div>
+          <div><dt>Score</dt><dd id="score">0</dd></div>
+          <div><dt>Pairs</dt><dd id="pairsFound">0 / 8</dd></div>
+          <div><dt>Misses</dt><dd id="misses">0</dd></div>
+        </dl>
+
+        <div class="btn-row">
+          <button type="submit" id="start" class="btn btn-main">Start Game</button>
+          <button type="button" id="quit" class="btn" hidden>Quit Game</button>
+        </div>
+      </form>
+
+      <p id="status" class="feedback" aria-live="polite"></p>
+    </section>
+
+    <section class="table" aria-label="Cards">
+      <table id="board" class="board" aria-label="Memory cards"></table>
+    </section>
+
+    <section class="scores">
+      <h2>Top 5 Scores</h2>
+      <table class="leaders" aria-label="Top 5 Scores"><tbody id="leaders"></tbody></table>
+      <p class="note">Match +10, miss −5, overtime −1&nbsp;per second.</p>
+      <p class="note">Logos belong to their owners. This class project is not affiliated with or endorsed by them.</p>
+    </section>
+  </main>
+
+  <dialog id="nameDialog" aria-labelledby="dialogTitle">
+    <form method="dialog">
+      <h2 id="dialogTitle">Enter Your Name</h2>
+      <p id="dialogScore"></p>
+      <label for="playerName">Name</label>
+      <input type="text" id="playerName" name="playerName" maxlength="16" autocomplete="off" spellcheck="false">
+      <p id="nameNote" class="note"></p>
+      <div class="btn-row">
+        <button type="submit" value="save" id="saveName" class="btn btn-main">Save Score</button>
+        <button type="button" id="skipName" class="btn">Don’t Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>
