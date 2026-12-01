@@ -1,7 +1,4 @@
-/*
- * guess.js: the Part A page. Listens for the form's submit event, asks
- * guess-logic.js what happened, then updates the DOM.
- */
+// Part A page: form events and DOM updates
 (function () {
   "use strict";
 
@@ -15,12 +12,12 @@
   var line = $("line");
   var windowBar = $("lineWindow");
 
-  // Wins and rounds last for this tab, so a trip to Part B and back keeps them.
+  // Kept per tab, so visiting Part B does not reset them
   var saved = Store.getSession("guessStats", {}) || {};
   var stats = { wins: saved.wins || 0, rounds: saved.rounds || 0 };
   var round = L.newRound();
 
-  // ---------- drawing ----------
+  // --- drawing ---
 
   function say(text, kind) {
     feedback.textContent = text;
@@ -29,7 +26,7 @@
 
   function plural(n, word) { return n + " " + word + (n === 1 ? "" : "es"); }
 
-  // Where a number starts on the 1 to 100 line, as a percentage.
+  // Position on the number line, in %
   function place(n) { return (n - L.MIN) / (L.MAX - L.MIN + 1) * 100; }
 
   function drawPips(left) {
@@ -49,8 +46,7 @@
     $("rounds").textContent = stats.rounds;
     drawPips(left);
 
-    // Number line: the bar is the range that is still possible.
-    // Moved with transform only, which is cheap to animate.
+    // Bar = numbers still possible
     windowBar.style.transform = "translateX(" + place(round.low) + "%) scaleX(" + (round.high - round.low + 1) / 100 + ")";
     $("rangeText").textContent = round.low === round.high
       ? "Only " + round.low + " is left"
@@ -73,7 +69,7 @@
     $("noGuesses").hidden = round.guesses.length > 0;
   }
 
-  // ---------- events ----------
+  // --- events ---
 
   function finishRound(won, result) {
     var secret = round.secret;
@@ -86,7 +82,7 @@
     $("lastRound").textContent = "Last round: the number was " + secret + ". You guessed " + tried + ".";
     $("lastRound").hidden = false;
 
-    round = L.newRound(secret);   // new game, new secret number
+    round = L.newRound(secret);
 
     if (won) {
       say("Correct! " + secret + " in " + plural(result.used, "guess") + ". New game: you have " + L.LIMIT + " guesses.", "win");
@@ -127,7 +123,7 @@
   form.addEventListener("submit", onSubmit);
   input.addEventListener("input", function () { input.removeAttribute("aria-invalid"); });
 
-  // Put the cursor in the field on a computer, but do not pop up a phone keyboard.
+  // Skip autofocus on touch so the keyboard does not pop up
   if (window.matchMedia("(pointer: fine)").matches) { input.focus(); }
   draw();
 })();

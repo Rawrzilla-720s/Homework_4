@@ -1,14 +1,11 @@
-/*
- * memory.js: the Part B page. Builds the table of cards, runs the timers and
- * connects clicks to memory-logic.js, the leaderboard and the badges.
- */
+// Part B page: card table, timers and events
 (function () {
   "use strict";
 
   var M = MemoryLogic;
   var $ = function (id) { return document.getElementById(id); };
 
-  var MISS_MS = 900;    // how long two wrong cards stay visible
+  var MISS_MS = 900;    // how long a miss stays visible
 
   var setup = $("setup");
   var startBtn = $("start");
@@ -17,14 +14,14 @@
   var status = $("status");
   var dialog = $("nameDialog");
 
-  var game = null;       // null when nothing is being played
+  var game = null;       // null = no game
   var settings = null;   // { seconds, pairs }
-  var startedAt = 0;     // performance.now() when the countdown began
+  var startedAt = 0;     // performance.now() at countdown start
   var wasOver = false;
   var ticker = null;     // countdown interval
-  var pending = null;    // the one waiting timeout (end of memorize, or hide a miss)
+  var pending = null;    // memorize interval or miss timeout
 
-  // ---------- drawing ----------
+  // --- drawing ---
 
   function label(name) { return M.NAMES[name]; }
 
@@ -43,8 +40,7 @@
 
   function cardAt(i) { return board.querySelector('button[data-index="' + i + '"]'); }
 
-  // The picture is only put in the page while a card is face up, so the answers
-  // cannot be read from the HTML.
+  // Image is only in the DOM while face up, so you cannot inspect the answers
   function drawCard(i) {
     var btn = cardAt(i);
     var isMatched = game.matched.indexOf(i) !== -1;
@@ -65,9 +61,9 @@
 
   function drawAll() { game.deck.forEach(function (_, i) { drawCard(i); }); }
 
-  // Lays out an empty table and calls fill(i) for the content of each cell.
+  // Builds the table, fill(i) returns each cell
   function layTable(total, fill) {
-    // Four rows on a wide screen. On a phone, four columns so cards stay big enough to tap.
+    // 4 rows on desktop, 4 columns on phones
     var cols = window.matchMedia("(max-width: 640px)").matches ? 4 : total / 4;
     board.textContent = "";
     board.style.setProperty("--cols", cols);
@@ -91,8 +87,7 @@
     drawAll();
   }
 
-  // Before a game: numbered backs with the first four pictures on the diagonal.
-  // These are plain spans, so there is nothing to click or tab to.
+  // Shown before a game. Spans, so nothing is clickable.
   function previewTable() {
     layTable(Number($("pairs").value) * 2, function (i, cols) {
       var card = document.createElement("span");
@@ -139,7 +134,7 @@
     }
   }
 
-  // ---------- timers ----------
+  // --- timers ---
 
   function stopTimers() {
     clearInterval(ticker);
@@ -159,13 +154,13 @@
     drawNumbers(t.overtime);
   }
 
-  // ---------- game flow: start -> memorize -> play -> finish ----------
+  // --- game flow: start -> memorize -> play -> finish ---
 
   function preload(names) {
     return Promise.all(names.map(function (name) {
       return new Promise(function (done) {
         var img = new Image();
-        img.onload = img.onerror = done;   // a missing picture must not block the game
+        img.onload = img.onerror = done;   // do not block on a missing image
         img.src = "img/" + name + ".webp";
       });
     }));
@@ -190,9 +185,9 @@
 
     var mine = game;
     status.textContent = "Loading the cards…";
-    // Wait for the pictures so a slow connection does not eat the memorize time.
+    // Load images before the memorize timer starts
     preload(game.deck).then(function () {
-      if (mine === game) { memorize(); }   // ignore if restarted or quit meanwhile
+      if (mine === game) { memorize(); }   // skip if restarted or quit
     });
   }
 
@@ -203,7 +198,7 @@
     showTime("Memorize", left, "soon");
     status.textContent = "Memorize the cards.";
     Sound.play("start");
-    // On a small screen the cards are below the controls: bring them into view.
+    // Cards sit below the controls on small screens
     if (window.matchMedia("(max-width: 1023px)").matches) { $("hud").scrollIntoView(); }
 
     pending = setInterval(function () {
@@ -254,7 +249,7 @@
   }
 
   function finish() {
-    // Read the time once, at the last pair, then stop everything.
+    // Final time, read once
     var elapsed = performance.now() - startedAt;
     var t = M.time(elapsed, game.limit);
     stopTimers();
@@ -275,7 +270,7 @@
     askName(score, done.pairs);
   }
 
-  // Only ask when there is something to lose.
+  // Confirm only once a move was made
   function mayLeave(question) {
     var started = game && game.phase !== "done" && game.matches + game.misses > 0;
     return !started || window.confirm(question);
@@ -291,11 +286,11 @@
     startBtn.focus();
   }
 
-  // ---------- name prompt ----------
+  // --- name prompt ---
 
   function need(list) { return list[list.length - 1].score + 1; }
 
-  // Asked at the end of every game. Only a qualifying score is saved.
+  // Asks after every game, saves only top 5 scores
   function askName(score, pairs) {
     var list = Leaderboard.load();
     var qualifies = Leaderboard.qualifies(list, score);
@@ -306,14 +301,13 @@
     $("saveName").textContent = qualifies ? "Save Score" : "Done";
     $("skipName").hidden = !qualifies;
     $("playerName").value = "";
-    // returnValue survives between openings, so reset it or Esc would save again.
+    // Reset, or Esc would reuse the last value and save
     dialog.returnValue = "";
     dialog.onclose = function () {
       var raw = dialog.returnValue === "save" ? $("playerName").value : null;
       saveScore(Leaderboard.cleanName(raw), score, pairs);
     };
-    // Let the last pair be seen. Start stays off until the prompt is open, so a new
-    // game cannot begin underneath it.
+    // Short delay to show the last pair. Start is off so a new game cannot begin.
     startBtn.disabled = true;
     setTimeout(function () {
       startBtn.disabled = false;
@@ -338,7 +332,7 @@
     Leaderboard.render($("leaders"), at);
   }
 
-  // ---------- events ----------
+  // --- events ---
 
   setup.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -347,13 +341,13 @@
   quitBtn.addEventListener("click", quit);
   $("skipName").addEventListener("click", function () { dialog.close("skip"); });
 
-  // One listener on the table handles every card, including future games.
+  // One listener for all cards
   board.addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-index]");
     if (btn) { onCard(Number(btn.dataset.index)); }
   });
 
-  // Arrow keys move between cards; Enter and Space already click a button.
+  // Arrow keys move between cards
   board.addEventListener("keydown", function (e) {
     var btn = e.target.closest("button[data-index]");
     if (!btn) { return; }
@@ -363,10 +357,10 @@
     if (next) { e.preventDefault(); next.focus(); }
   });
 
-  // Another tab saved a score: show it here too.
+  // Update if another tab saves a score
   window.addEventListener("storage", function () { Leaderboard.render($("leaders")); });
 
-  // The options live in the address (?difficulty=hard&pairs=12), so a reload keeps them.
+  // Options live in the URL: ?difficulty=hard&pairs=12
   function readAddress() {
     var q = new URLSearchParams(location.search);
     if (Object.hasOwn(M.DIFFICULTY, q.get("difficulty") || "")) { $("difficulty").value = q.get("difficulty"); }
@@ -375,13 +369,13 @@
 
   $("options").addEventListener("change", function () {
     history.replaceState(null, "", "?difficulty=" + $("difficulty").value + "&pairs=" + $("pairs").value);
-    game = null;             // clears a finished game off the table
+    game = null;
     setPlaying(false);
     previewTable();
     sayReady();
   });
 
-  // Closing the tab in the middle of a game would lose it, so let the browser ask.
+  // Warn before closing mid-game
   window.addEventListener("beforeunload", function (e) {
     if (game && game.phase !== "done" && game.matches + game.misses > 0) { e.preventDefault(); }
   });

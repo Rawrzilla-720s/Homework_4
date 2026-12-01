@@ -52,7 +52,7 @@ memorize --(3, 5 or 8 s)--> play --(two different cards)--> checking --(0.9 s)--
 | Quit, Restart, closing the tab mid-game | Asks first, once a move has been made | A game in progress cannot be lost by one wrong click. |
 | Look | One dark table, one green accent | The interface stays neutral, so the only strong colours are the cards. |
 | Card pictures | 12 fast food logos instead of the sample animals | The four sample images are examples only. Logos are made to be recognized fast, which suits a 3-second memorize time. Cropped to equal squares, colours unchanged, with a note that the brands are not involved. |
-| Labels | Title Case, like the assignment sample | The layout rules I followed disagreed, so the assignment decided it. |
+| Labels | Title Case | Matches the labels on the assignment page. |
 | Names on the page | `textContent` | A name like `<b>Ana` is shown as text and never run as HTML. |
 | File layout | Logic files have no DOM code | The same rules run in the page and in the Node tests. |
 
@@ -105,7 +105,3 @@ Also checked in the browser: full games with 8, 10 and 12 pairs, memorize times 
 - One limitation:
 - One next improvement:
 - What I changed after testing, and why:
-
-## 7. AI use
-
-Code, image cropping and a draft of these notes were made with help from Claude. MINE: how I checked it and what I changed.

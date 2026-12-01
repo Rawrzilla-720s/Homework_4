@@ -1,14 +1,11 @@
-/*
- * badges.js: the extra feature. Achievements for both games, kept in localStorage.
- * A game reports what happened with Badges.report(event, details). This file
- * updates the running totals, checks every locked badge and announces new ones.
- */
+// Achievements for both games, saved in localStorage.
+// Games call Badges.report(event, details).
 (function (root) {
   "use strict";
 
   var KEY = "badges";
 
-  // seal = what is printed on the badge. test gets (event, details, totals).
+  // seal: text on the badge, test: (event, details, totals) => earned?
   var BADGES = [
     { id: "perfectGuess", game: "Guessing", seal: "1", name: "Perfect Guess", how: "Find the number on your first try.",
       test: function (e, d) { return e === "guessWin" && d.used === 1; } },

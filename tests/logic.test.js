@@ -1,8 +1,4 @@
-/*
- * Logic tests for both games. Run from the project folder:
- *     node tests/logic.test.js
- * Uses the real game files; only storage is replaced with a small stand-in.
- */
+// Run: node tests/logic.test.js
 "use strict";
 const assert = require("node:assert");
 const path = require("node:path");
@@ -27,7 +23,7 @@ function test(name, fn) {
 const round = secret => Object.assign(G.newRound(), { secret });
 const entry = (name, score, savedAt) => ({ name, score, savedAt, pairs: 8 });
 
-// ---------- Part A ----------
+// --- Part A ---
 test("A1  secret covers exactly 1 to 100", () => {
   assert.equal(G.pickSecret(null, () => 0), 1);
   assert.equal(G.pickSecret(null, () => 0.9999999), 100);
@@ -76,8 +72,8 @@ test("A8  right on guess 10 wins, wrong on guess 10 loses", () => {
   assert.equal(G.play(l, "10").type, "lose");
 });
 
-// ---------- Part B ----------
-function solve(g) {   // plays a perfect game
+// --- Part B ---
+function solve(g) {   // perfect game
   M.beginPlay(g);
   g.deck.forEach((a, i) => { const j = g.deck.lastIndexOf(a); if (j > i) { M.flip(g, i); M.flip(g, j); } });
 }
@@ -141,7 +137,7 @@ test("B9  12 different pictures, each with its own file and name", () => {
   assert.equal(new Set(Object.values(M.NAMES)).size, 12);
 });
 
-// ---------- leaderboard ----------
+// --- leaderboard ---
 test("L1  keeps five, highest first", () => {
   let list = [];
   [10, 50, 30, 80, 20, 60].forEach((s, i) => { list = LB.add(list, entry("p" + i, s, i)); });
@@ -185,7 +181,7 @@ test("L7  a full board ignores a lower score", () => {
   assert.deepEqual(LB.load(), before);
 });
 
-// ---------- badges ----------
+// --- badges ---
 const ids = list => list.map(b => b.id);
 test("X1  first-try win earns Perfect Guess and Sharp, once", () => {
   assert.deepEqual(ids(Badges.report("guessWin", { used: 1, left: 9 })), ["perfectGuess", "sharp"]);

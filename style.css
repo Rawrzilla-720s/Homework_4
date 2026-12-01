@@ -1,21 +1,17 @@
-/*
- * Numbers & Pairs. One dark card table, bone type, one muted green accent.
- * One typeface (Host Grotesk, 400 and 500), one radius scale, one button pair.
- * Colour comes from the cards; the interface stays neutral.
- */
+/* Numbers & Pairs */
 :root {
   color-scheme: dark;
 
   --bg: #161c1a;
   --surface: #1f2725;
-  --raised: #28322f;                     /* a surface under the pointer */
+  --raised: #28322f;  /* hover */
   --ink: #e3e2da;
-  --muted: #9aa19a;                      /* labels, notes */
+  --muted: #9aa19a;
   --line: rgb(227 226 218 / 0.16);
   --line-strong: rgb(227 226 218 / 0.38);
   --accent: #9fc7b8;
   --on-accent: #161c1a;
-  --alert: #e8a78f;                      /* refused entries and overtime only */
+  --alert: #e8a78f;  /* errors, overtime */
 
   --r-sm: 8px;
   --r-md: 12px;
@@ -63,7 +59,7 @@ h3 { font-size: 1rem; line-height: 1.4; }
 .skip-link { position: absolute; left: 24px; top: -80px; z-index: 20; padding: 10px 16px; border-radius: var(--r-sm); background: var(--accent); color: var(--on-accent); }
 .skip-link:focus-visible { top: 14px; }
 
-/* ---------- header ---------- */
+/* --- header --- */
 
 .bar { border-bottom: 1px solid var(--line); }
 .bar-in { display: flex; align-items: center; gap: 0 40px; min-height: var(--bar-h); }
@@ -76,7 +72,7 @@ h3 { font-size: 1rem; line-height: 1.4; }
 .clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .clock .label { margin-right: 4px; }
 
-/* ---------- buttons and fields ---------- */
+/* --- buttons and fields --- */
 
 button, input, select { font: inherit; touch-action: manipulation; }
 
@@ -106,7 +102,7 @@ input, select {
 input:hover, select:hover { border-color: var(--ink); }
 input[aria-invalid="true"] { border-color: var(--alert); }
 
-/* ---------- shared blocks ---------- */
+/* --- shared blocks --- */
 
 .stats { display: flex; gap: 16px 40px; }
 dt { font-size: 0.875rem; }
@@ -124,7 +120,7 @@ dt { font-size: 0.875rem; }
 .leaders .empty td { color: var(--muted); }
 .leaders .mine td { color: var(--accent); }
 
-/* ---------- Part A ---------- */
+/* --- Part A --- */
 
 .guess {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -164,7 +160,7 @@ dt { font-size: 0.875rem; }
 .line-ends span:nth-child(5) { right: 0; transform: none; }
 .next { grid-column: 1 / -1; }
 
-/* ---------- Part B ---------- */
+/* --- Part B --- */
 
 .memory {
   display: grid; grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: auto 1fr;
@@ -186,7 +182,7 @@ dt { font-size: 0.875rem; }
 .scores .leaders td { height: 40px; }
 .scores .note { margin-top: 14px; }
 
-/* The whole table fits under the header, so nothing scrolls while playing. */
+/* Fits under the header without scrolling */
 .board {
   --gap: 10px;
   width: min(100%, calc((100svh - var(--bar-h) - 80px) * var(--cols) / var(--rows)));
@@ -225,7 +221,7 @@ dialog input { background: var(--bg); }
 dialog label { margin-top: 24px; }
 dialog .note { margin: 8px 0 24px; }
 
-/* ---------- records ---------- */
+/* --- records --- */
 
 .records { padding-top: clamp(40px, 8vh, 88px); padding-bottom: 64px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 80px; align-items: start; }
 .records h1 { grid-column: 1 / -1; }
@@ -245,7 +241,7 @@ dialog .note { margin: 8px 0 24px; }
 .toast .seal { width: 40px; height: 40px; font-size: 0.9375rem; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
-/* ---------- small screens ---------- */
+/* --- small screens --- */
 
 @media (max-width: 1023px) {
   .bar-in { gap: 0 28px; }
@@ -277,7 +273,7 @@ dialog .note { margin: 8px 0 24px; }
   .badge .seal { width: 48px; height: 48px; }
   .badge-state { grid-column: 2; }
 }
-@media (max-width: 370px) {   /* the clock shares the links' row */
+@media (max-width: 370px) {   /* clock moves to the nav row */
   .bar-end { display: contents; }
   .btn-small { margin-left: auto; }
   .bar nav { width: auto; gap: 14px; }

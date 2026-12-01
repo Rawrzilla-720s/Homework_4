@@ -1,4 +1,4 @@
-/* records.js: shows everything saved in this browser and lets the player clear it. */
+// Records page: scores, badges, clear button
 (function () {
   "use strict";
 

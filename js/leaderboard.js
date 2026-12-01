@@ -1,10 +1,5 @@
-/*
- * leaderboard.js: the five best memory scores, kept in localStorage.
- *
- * Ties:   the score saved first ranks higher, so a new score that only ties
- *         fifth place does not push anyone off the board.
- * Names:  blank becomes "Anonymous". Cancelled (or Esc) saves nothing.
- */
+// Top 5 memory scores in localStorage.
+// Ties: earlier save ranks higher. Blank name: "Anonymous". Cancel: not saved.
 (function (root) {
   "use strict";
 
@@ -17,7 +12,7 @@
            Number.isFinite(e.savedAt) && Number.isInteger(e.pairs);
   }
 
-  // Highest score first, then earliest saved.
+  // Highest score, then earliest save
   function rank(list) {
     return list.slice().sort(function (a, b) {
       return b.score - a.score || a.savedAt - b.savedAt;
@@ -33,7 +28,7 @@
     return list.length < SIZE || score > list[list.length - 1].score;
   }
 
-  // null means "cancelled". Array.from keeps emoji whole when cutting to length.
+  // null = cancelled. Array.from avoids cutting an emoji in half.
   function cleanName(raw) {
     if (raw === null || raw === undefined) { return null; }
     var name = Array.from(String(raw).replace(/\s+/g, " ").trim()).slice(0, NAME_MAX).join("").trim();
@@ -42,7 +37,7 @@
 
   function add(list, entry) { return rank(list.concat([entry])); }
 
-  // Reads the board again right before writing, in case another tab saved a score.
+  // Reload first in case another tab saved a score
   function save(entry) {
     var list = load();
     if (!qualifies(list, entry.score)) { return false; }
@@ -51,7 +46,7 @@
 
   function clear() { Store.remove(KEY); }
 
-  // Fills a <tbody>. Names go in with textContent, so a name can never run as HTML.
+  // textContent, so names cannot inject HTML
   function render(tbody, highlight) {
     var list = load();
     tbody.textContent = "";

@@ -1,11 +1,5 @@
-/*
- * storage.js: one safe door to the browser's storage.
- * Every read and write is wrapped, because storage can be blocked (private
- * windows), full, or hold text that is not valid JSON.
- *
- * The prefix matters: localStorage is shared by every page on the same domain,
- * and all students publish under codd.cs.gsu.edu.
- */
+// Safe wrapper for localStorage and sessionStorage (blocked, full or bad JSON).
+// Prefixed because all student sites on codd share one localStorage.
 (function (root) {
   "use strict";
 
@@ -34,11 +28,11 @@
   }
 
   root.Store = {
-    // localStorage: kept until cleared (leaderboard, badges, sound setting)
+    // localStorage: leaderboard, badges, sound
     get: function (key, fallback) { return read("localStorage", key, fallback); },
     set: function (key, value) { return write("localStorage", key, value); },
     remove: function (key) { remove("localStorage", key); },
-    // sessionStorage: kept for this tab only (Part A wins and rounds)
+    // sessionStorage: Part A wins and rounds
     getSession: function (key, fallback) { return read("sessionStorage", key, fallback); },
     setSession: function (key, value) { return write("sessionStorage", key, value); }
   };

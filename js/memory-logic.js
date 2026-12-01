@@ -1,11 +1,8 @@
-/*
- * memory-logic.js: the rules of Part B. No DOM and no timers in this file.
- * The page tells it which card was clicked and how much time has passed.
- */
+// Part B rules. No DOM or timers.
 (function (root) {
   "use strict";
 
-  // File in img/ -> the name shown and read aloud.
+  // File name in img/ -> display name
   var NAMES = {
     "mcdonalds": "McDonald’s", "taco-bell": "Taco Bell", "subway": "Subway", "dominos": "Domino’s",
     "kfc": "KFC", "chipotle": "Chipotle", "pizza-hut": "Pizza Hut", "chick-fil-a": "Chick-fil-A",
@@ -13,19 +10,19 @@
   };
   var PICTURES = Object.keys(NAMES);
 
-  // Seconds to memorize the board, in the order the assignment page lists them.
+  // Seconds to memorize
   var DIFFICULTY = {
     easy: { label: "Easy", seconds: 3 },
     medium: { label: "Medium", seconds: 5 },
     hard: { label: "Hard", seconds: 8 }
   };
 
-  // Pairs -> time limit in seconds
+  // Pairs -> time limit (s)
   var LIMITS = { 8: 120, 10: 150, 12: 180 };
 
   var POINTS = { match: 10, miss: -5, overtime: -1 };
 
-  // Fisher-Yates: every ordering is equally likely.
+  // Fisher-Yates
   function shuffle(list, random) {
     var rnd = random || Math.random;
     var out = list.slice();
@@ -44,8 +41,8 @@
       pairs: pairs,
       limit: LIMITS[pairs],
       deck: shuffle(chosen.concat(chosen), random),
-      matched: [],      // indexes of matched cards
-      open: [],         // indexes face up and not matched (0, 1 or 2)
+      matched: [],      // card indexes
+      open: [],         // face up, not matched yet
       matches: 0,
       misses: 0,
       phase: "memorize" // memorize -> play <-> checking -> done
@@ -56,11 +53,7 @@
     if (game.phase === "memorize") { game.phase = "play"; }
   }
 
-  /*
-   * One card click. Anything that is not a legal move is "ignored":
-   * clicks during memorizing, while two cards are being compared, on a card
-   * already matched, or a second click on the same card.
-   */
+  // Ignores clicks outside play, on matched cards and on the same card twice
   function flip(game, index) {
     if (game.phase !== "play") { return { type: "ignored" }; }
     if (!(index >= 0 && index < game.deck.length)) { return { type: "ignored" }; }
@@ -79,7 +72,7 @@
     }
 
     game.misses += 1;
-    game.phase = "checking";   // locks the board until the two cards turn back
+    game.phase = "checking";   // no clicks until the miss is hidden
     return { type: "miss", cards: [a, index] };
   }
 
@@ -91,10 +84,7 @@
     return cards;
   }
 
-  /*
-   * left is rounded up (the display shows 1 until the limit is really reached).
-   * overtime is rounded down, because only FULL seconds cost a point.
-   */
+  // Time left rounds up. Overtime rounds down: only full seconds cost a point.
   function time(elapsedMs, limitSeconds) {
     var over = elapsedMs - limitSeconds * 1000;
     return {
@@ -104,8 +94,7 @@
     };
   }
 
-  // The score is always worked out from the counts. Nothing is added up over
-  // time, so a late or repeated timer tick can never charge a point twice.
+  // Computed from counts, so a late timer tick cannot charge twice
   function score(game, overtimeSeconds) {
     return game.matches * POINTS.match + game.misses * POINTS.miss + overtimeSeconds * POINTS.overtime;
   }
